@@ -10,7 +10,7 @@
   --color-ivory: #FAF7F2;
   --color-charcoal: #1C1B1A;
   --color-accent: #0F6B5C;
-  --color-muted: #8A8580;
+  --color-muted: #6B6660;
   --color-line: #E5E0D8;
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -63,8 +63,8 @@
 .nav-link:hover { color: var(--color-accent); }
 
 /* Scroll reveal & hero stagger — JS menambah .is-visible */
-.reveal,
-.hero-line {
+.js .reveal,
+.js .hero-line {
   opacity: 0;
   translate: 0 20px;
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),

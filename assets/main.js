@@ -5,9 +5,11 @@
 
   // Nav: blur + garis saat halaman digulir
   const nav = document.getElementById("site-nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 24);
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (nav) {
+    const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 24);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
   // Hero: muncul baris per baris dengan stagger halus
   const heroLines = document.querySelectorAll(".hero-line");

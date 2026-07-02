@@ -18,14 +18,17 @@
   <meta property="og:image" content="{{SITE_URL}}/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{TITLE}}">
   <meta property="og:locale" content="{{OG_LOCALE}}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{TITLE}}">
   <meta name="twitter:description" content="{{DESCRIPTION}}">
   <meta name="twitter:image" content="{{SITE_URL}}/assets/og-image.png">
+  <meta name="twitter:image:alt" content="{{TITLE}}">
   <link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{{BASE}}assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{{BASE}}assets/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="{{BASE}}assets/fonts.css">
   <link rel="stylesheet" href="{{BASE}}assets/style.css">
   <script type="application/ld+json">{{JSONLD}}</script>
@@ -62,7 +65,7 @@
     <section id="about" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-24 md:py-32">
       <div class="grid gap-10 md:grid-cols-12">
         <div class="reveal md:col-span-4">
-          <p class="section-label">{{ABOUT_LABEL}}</p>
+          <h2 class="section-label">{{ABOUT_LABEL}}</h2>
           <img src="{{BASE}}assets/img/profile.jpg" alt="{{PHOTO_ALT}}" width="200" height="200" loading="lazy" class="mt-8 h-28 w-28 rounded-full border border-line object-cover">
         </div>
         <div class="reveal md:col-span-8">
@@ -73,7 +76,7 @@
 
     <section id="experience" class="scroll-mt-20 border-t border-line">
       <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <p class="section-label reveal">{{EXPERIENCE_LABEL}}</p>
+        <h2 class="section-label reveal">{{EXPERIENCE_LABEL}}</h2>
         <div class="mt-14">
 {{EXPERIENCE_ITEMS}}
         </div>
@@ -82,7 +85,7 @@
 
     <section id="skills" class="scroll-mt-20 border-t border-line">
       <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <p class="section-label reveal">{{SKILLS_LABEL}}</p>
+        <h2 class="section-label reveal">{{SKILLS_LABEL}}</h2>
         <div class="mt-14 grid gap-12 md:grid-cols-2">
 {{SKILL_GROUPS}}
         </div>
@@ -91,7 +94,7 @@
 
     <section id="education" class="scroll-mt-20 border-t border-line">
       <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <p class="section-label reveal">{{EDUCATION_LABEL}}</p>
+        <h2 class="section-label reveal">{{EDUCATION_LABEL}}</h2>
         <div class="mt-14 grid gap-6 md:grid-cols-2">
 {{EDUCATION_CARDS}}
         </div>
@@ -100,7 +103,7 @@
 
     <section id="testimonial" class="border-t border-line">
       <div class="mx-auto max-w-4xl px-6 py-24 text-center md:py-32">
-        <p class="section-label reveal justify-center">{{TESTIMONIAL_LABEL}}</p>
+        <h2 class="section-label reveal justify-center">{{TESTIMONIAL_LABEL}}</h2>
         <blockquote class="reveal mt-10 font-display text-3xl font-semibold leading-snug md:text-4xl">“{{QUOTE}}”</blockquote>
         <p class="reveal mt-6 text-sm text-muted">— {{QUOTE_AUTHOR}}</p>
       </div>
@@ -109,7 +112,7 @@
 
   <footer id="contact" class="scroll-mt-20 bg-charcoal text-ivory">
     <div class="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <p class="section-label reveal section-label-invert">{{CONTACT_LABEL}}</p>
+      <h2 class="section-label reveal section-label-invert">{{CONTACT_LABEL}}</h2>
       <h2 class="reveal mt-8 font-display text-4xl font-semibold tracking-tight md:text-6xl">{{CONTACT_HEADING}}</h2>
       <p class="reveal mt-6 max-w-xl leading-relaxed text-ivory/70">{{CONTACT_TEXT}}</p>
       <div class="reveal mt-10 flex flex-wrap gap-8">

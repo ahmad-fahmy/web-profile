@@ -4,3 +4,5 @@ docs/
 materials/
 bin/
 assets/fonts/*.ttf
+.claude/
+.superpowers/

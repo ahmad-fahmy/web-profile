@@ -1,12 +1,17 @@
 """Static site generator: renders template.html per bahasa + sitemap + robots.
 Jalankan dari mana saja: python3 build/build.py
 """
+import html as html_lib
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import content
+
+
+def esc(value):
+    return html_lib.escape(value, quote=True)
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = (ROOT / "build" / "template.html").read_text(encoding="utf-8")
@@ -15,16 +20,16 @@ TEMPLATE = (ROOT / "build" / "template.html").read_text(encoding="utf-8")
 def render_experience(items):
     blocks = []
     for it in items:
-        stack = (f'\n  <p class="mt-3 text-sm text-muted">{it["stack"]}</p>'
+        stack = (f'\n  <p class="mt-3 text-sm text-muted">{esc(it["stack"])}</p>'
                  if it["stack"] else "")
         blocks.append(f'''<article class="reveal relative ml-1 border-l border-line pl-8 pb-14 last:pb-0">
   <span class="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent"></span>
   <div class="flex flex-wrap items-baseline gap-x-3">
-    <h3 class="font-display text-2xl font-semibold">{it["role"]}</h3>
-    <span class="font-medium text-accent">{it["company"]}</span>
+    <h3 class="font-display text-2xl font-semibold">{esc(it["role"])}</h3>
+    <span class="font-medium text-accent">{esc(it["company"])}</span>
   </div>
-  <p class="mt-1 text-sm text-muted"><time>{it["period"]}</time> · {it["location"]}</p>
-  <p class="mt-3 max-w-2xl leading-relaxed">{it["desc"]}</p>{stack}
+  <p class="mt-1 text-sm text-muted"><time>{esc(it["period"])}</time> · {esc(it["location"])}</p>
+  <p class="mt-3 max-w-2xl leading-relaxed">{esc(it["desc"])}</p>{stack}
 </article>''')
     return "\n".join(blocks)
 
@@ -33,10 +38,10 @@ def render_skill_groups(c):
     blocks = []
     for key, skills in content.SKILL_GROUPS:
         tags = "\n".join(
-            f'    <li class="rounded-full border border-line px-4 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent">{s}</li>'
+            f'    <li class="rounded-full border border-line px-4 py-1.5 text-sm transition-colors hover:border-accent hover:text-accent">{esc(s)}</li>'
             for s in skills)
         blocks.append(f'''<div class="reveal">
-  <h3 class="text-sm font-semibold uppercase tracking-widest text-muted">{c["skill_group_titles"][key]}</h3>
+  <h3 class="text-sm font-semibold uppercase tracking-widest text-muted">{esc(c["skill_group_titles"][key])}</h3>
   <ul class="mt-5 flex flex-wrap gap-2">
 {tags}
   </ul>
@@ -48,10 +53,10 @@ def render_education(items):
     blocks = []
     for it in items:
         blocks.append(f'''<div class="reveal card-lift rounded-2xl border border-line p-8">
-  <h3 class="font-display text-xl font-semibold">{it["school"]}</h3>
-  <p class="mt-2">{it["degree"]}</p>
-  <p class="mt-1 text-sm text-muted"><time>{it["period"]}</time></p>
-  <p class="mt-3 text-sm text-muted">{it["activities"]}</p>
+  <h3 class="font-display text-xl font-semibold">{esc(it["school"])}</h3>
+  <p class="mt-2">{esc(it["degree"])}</p>
+  <p class="mt-1 text-sm text-muted"><time>{esc(it["period"])}</time></p>
+  <p class="mt-3 text-sm text-muted">{esc(it["activities"])}</p>
 </div>''')
     return "\n".join(blocks)
 
@@ -75,7 +80,7 @@ def render_jsonld(c):
         "url": content.SITE_URL,
         "sameAs": [content.LINKEDIN_URL],
     }
-    return json.dumps(person, ensure_ascii=False, indent=2)
+    return json.dumps(person, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
 def render_page(lang):
@@ -123,12 +128,18 @@ def render_page(lang):
         "EMAIL": content.EMAIL,
         "LINKEDIN_URL": content.LINKEDIN_URL,
     }
-    html = TEMPLATE
+    raw_tokens = {
+        "JSONLD", "EXPERIENCE_ITEMS", "SKILL_GROUPS", "EDUCATION_CARDS",
+        "BASE", "SITE_URL", "CANONICAL", "LANG", "OG_LOCALE",
+        "LANG_SWITCH_URL", "EMAIL", "LINKEDIN_URL",
+    }
+    out = TEMPLATE
     for key, value in tokens.items():
-        html = html.replace("{{" + key + "}}", value)
-    leftover = [t for t in html.split("{{")[1:]]
-    assert not leftover, f"Token tak terganti di halaman {lang}: {leftover[0][:40]}"
-    return html
+        rendered = value if key in raw_tokens else esc(value)
+        out = out.replace("{{" + key + "}}", rendered)
+    if "{{" in out:
+        raise RuntimeError(f"Token tak terganti di halaman {lang}: {out.split('{{')[1][:40]}")
+    return out
 
 
 def render_sitemap():

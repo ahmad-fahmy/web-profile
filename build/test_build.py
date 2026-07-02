@@ -89,6 +89,16 @@ class TestBuild(unittest.TestCase):
         self.assertIn('hreflang="id"', self.sitemap)
         self.assertIn(f"Sitemap: {self.site}/sitemap.xml", self.robots)
 
+    def test_esc_helper_escapes_html(self):
+        import build as builder
+        self.assertEqual(builder.esc('a"&<b>'), "a&quot;&amp;&lt;b&gt;")
+
+    def test_jsonld_has_no_script_breakout(self):
+        for html in (self.id_html, self.en_html):
+            m = re.search(
+                r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            self.assertNotIn("</", m.group(1))
+
 
 if __name__ == "__main__":
     unittest.main()
