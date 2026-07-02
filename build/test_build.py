@@ -50,6 +50,12 @@ class TestBuild(unittest.TestCase):
             self.assertEqual(data["worksFor"]["name"], "Eka Hospital")
             self.assertIn("linkedin.com/in/ahmadfahmy", data["sameAs"][0])
 
+    def test_years_of_experience_rendered_dynamically(self):
+        import content
+        self.assertGreaterEqual(content.years_of_experience(), 12)
+        for html in (self.id_html, self.en_html):
+            self.assertIn(content.YEARS_EXP, html)
+
     def test_content_differs_per_language(self):
         self.assertIn("Pengalaman", self.id_html)
         self.assertNotIn("Pengalaman", self.en_html)

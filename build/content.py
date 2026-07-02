@@ -3,10 +3,22 @@ Satu-satunya file yang perlu diedit untuk mengubah isi website.
 Setelah edit: jalankan ./build.sh
 """
 
+from datetime import date
+
 SITE_URL = "https://ahmadfah.my"  # domain final — ganti sekali di sini jika berubah
 LINKEDIN_URL = "https://www.linkedin.com/in/ahmadfahmy"
 EMAIL = "madfahmy@gmail.com"
 NAME = "Ahmad Fahmy"
+
+CAREER_START = date(2014, 2, 1)  # awal timeline pengalaman: Web Developer di dr.bizz
+
+
+def years_of_experience(start=CAREER_START):
+    today = date.today()
+    return today.year - start.year - ((today.month, today.day) < (start.month, start.day))
+
+
+YEARS_EXP = f"{years_of_experience()}+"  # dihitung ulang setiap ./build.sh
 
 SKILL_GROUPS = [
     ("langs", ["TypeScript", "JavaScript", "PHP (Laravel, Phalcon)", "Vue 3 / Nuxt", "ReactJS"]),
@@ -23,7 +35,7 @@ CONTENT = {
         "path": "",
         "og_locale": "id_ID",
         "title": "Ahmad Fahmy — Fullstack Software Engineer | Indonesia",
-        "description": "Ahmad Fahmy adalah Fullstack Software Engineer di Eka Hospital, Banten, Indonesia. 12+ tahun membangun produk digital untuk kesehatan dan e-commerce dengan Laravel, Vue/Nuxt, dan TypeScript.",
+        "description": f"Ahmad Fahmy adalah Fullstack Software Engineer di Eka Hospital, Banten, Indonesia. {YEARS_EXP} tahun membangun produk digital untuk kesehatan dan e-commerce dengan Laravel, Vue/Nuxt, dan TypeScript.",
         "nav": {"about": "Tentang", "experience": "Pengalaman", "skills": "Keahlian",
                 "education": "Pendidikan", "contact": "Kontak"},
         "lang_switch": {"url": "en/", "label": "EN", "current": "ID"},
@@ -35,7 +47,7 @@ CONTENT = {
         },
         "about": {
             "label": "Tentang",
-            "text": "Software engineer dengan 12+ tahun pengalaman membangun produk digital di industri kesehatan dan retail — dari marketplace hingga sistem rumah sakit. Lulusan Sistem Informasi Universitas Widyatama, terbiasa bekerja lintas tim dan menjaga kualitas dari arsitektur hingga baris kode terakhir.",
+            "text": f"Software engineer dengan {YEARS_EXP} tahun pengalaman membangun produk digital di industri kesehatan dan retail — dari marketplace hingga sistem rumah sakit. Lulusan Sistem Informasi Universitas Widyatama, terbiasa bekerja lintas tim dan menjaga kualitas dari arsitektur hingga baris kode terakhir.",
             "photo_alt": "Foto Ahmad Fahmy",
         },
         "experience_label": "Pengalaman",
@@ -87,7 +99,7 @@ CONTENT = {
         "path": "en/",
         "og_locale": "en_US",
         "title": "Ahmad Fahmy — Fullstack Software Engineer | Indonesia",
-        "description": "Ahmad Fahmy is a Fullstack Software Engineer at Eka Hospital, Indonesia, with 12+ years of experience building digital products for healthcare and e-commerce using Laravel, Vue/Nuxt, and TypeScript.",
+        "description": f"Ahmad Fahmy is a Fullstack Software Engineer at Eka Hospital, Indonesia, with {YEARS_EXP} years of experience building digital products for healthcare and e-commerce using Laravel, Vue/Nuxt, and TypeScript.",
         "nav": {"about": "About", "experience": "Experience", "skills": "Skills",
                 "education": "Education", "contact": "Contact"},
         "lang_switch": {"url": "", "label": "ID", "current": "EN"},
@@ -99,7 +111,7 @@ CONTENT = {
         },
         "about": {
             "label": "About",
-            "text": "A software engineer with 12+ years of experience building digital products in healthcare and retail — from marketplaces to hospital systems. An Information System graduate of Universitas Widyatama, comfortable working across teams and caring for quality from architecture down to the last line of code.",
+            "text": f"A software engineer with {YEARS_EXP} years of experience building digital products in healthcare and retail — from marketplaces to hospital systems. An Information System graduate of Universitas Widyatama, comfortable working across teams and caring for quality from architecture down to the last line of code.",
             "photo_alt": "Portrait of Ahmad Fahmy",
         },
         "experience_label": "Experience",
