@@ -3,7 +3,7 @@ Satu-satunya file yang perlu diedit untuk mengubah isi website.
 Setelah edit: jalankan ./build.sh
 """
 
-SITE_URL = "https://ahmadfahmy.dev"  # PLACEHOLDER domain — ganti sekali di sini
+SITE_URL = "https://ahmadfah.my"  # domain final — ganti sekali di sini jika berubah
 LINKEDIN_URL = "https://www.linkedin.com/in/ahmadfahmy"
 EMAIL = "madfahmy@gmail.com"
 NAME = "Ahmad Fahmy"

@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ahmadfahmy.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ahmadfahmy.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ahmadfahmy.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmadfahmy.dev/"/>
+    <loc>https://ahmadfah.my/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ahmadfah.my/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmadfah.my/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmadfah.my/"/>
   </url>
   <url>
-    <loc>https://ahmadfahmy.dev/en/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://ahmadfahmy.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ahmadfahmy.dev/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmadfahmy.dev/"/>
+    <loc>https://ahmadfah.my/en/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://ahmadfah.my/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmadfah.my/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmadfah.my/"/>
   </url>
 </urlset>
